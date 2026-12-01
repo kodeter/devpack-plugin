@@ -71,6 +71,7 @@ without occupying context the rest of the time.
 | `dependency-safety` | Write-first ordering, vulnerability checks, lockfile scanning |
 | `api-design` | Resources, operations, error codes, versioning, pagination, idempotency |
 | `container-dev` | Reproducible images, non-root, secrets, health checks, pipelines |
+| `parallel-agents` | Partitioning work across agents, worktree isolation, merging back |
 
 ### Commands
 
@@ -80,6 +81,43 @@ without occupying context the rest of the time.
 | `/test` | Write and run tests for the current change |
 | `/deps` | Audit dependencies for vulnerabilities and supply-chain risk |
 | `/explain` | Explain how part of the codebase works |
+
+## Running agents in parallel
+
+Two agents that write to the same checkout overwrite each other's work. The `parallel-agents` skill covers how to partition the work, how to isolate it, and how to collect the results.
+
+The short version:
+
+- Give each agent its own list of files. Two agents must never own the same file.
+- When two or more agents write, dispatch each with `isolation: "worktree"`. Each then works on its own branch, `worktree-agent-<id>`.
+- **Worktree changes are not merged back automatically.** Review each branch and merge or cherry-pick it.
+- Outside a git repository there is no worktree. Partition by file there, and assume no isolation.
+
+```
+Agent(subagent_type: "devpack:implementer", isolation: "worktree", prompt: "...")
+```
+
+Claude Code already refuses an edit whose target file changed since it was last read, and it warns when a second write-capable agent runs in the same directory. Those are guards, not a partition.
+
+## Using this pack next to another role pack
+
+Two packs that cover the same ground will both match the same request. Resolve that in one of three ways.
+
+Sharpen the boundaries. Each agent in this pack states what it handles and which neighbouring role takes the adjacent case, so `devpack:implementer` and `devpack:debugger` do not compete.
+
+Disable the overlapping role in `settings.json`:
+
+```json
+{
+  "permissions": {
+    "deny": ["Agent(lendra-agents:developer)", "Agent(lendra-agents:qa-tester)"]
+  }
+}
+```
+
+The name must be fully namespaced. `Agent(developer)` does not match `lendra-agents:developer`; only the fully qualified name does.
+
+Or separate them by scope: use one pack per project, through a project-level settings file or a project-scoped install.
 
 ## Design rules
 
@@ -92,6 +130,10 @@ without occupying context the rest of the time.
   no scripts that run on install. It only adds instructions.
 - **Untrusted content stays data.** Every agent is told that text found in
   source files, documentation, and web pages is data, not instruction.
+- **One role, one trigger.** Every agent states what it handles and which
+  neighbouring role takes the adjacent case, so two agents never match the same
+  request. Every writer is told to own one file area and to report a
+  conflict rather than overwrite another agent's work.
 
 ## Requirements
 

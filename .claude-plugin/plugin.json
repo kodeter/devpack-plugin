@@ -1,6 +1,6 @@
 {
   "name": "devpack",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A developer-focused pack of Claude Code subagents, skills, and commands for writing, reviewing, debugging, testing, and shipping software.",
   "author": {
     "name": "Kodeter",
@@ -34,6 +34,7 @@
     "./skills/code-discipline",
     "./skills/dependency-safety",
     "./skills/debugging-workflow",
+    "./skills/parallel-agents",
     "./skills/test-strategy",
     "./skills/api-design",
     "./skills/container-dev"
