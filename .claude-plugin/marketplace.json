@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "devpack",
+  "description": "Kodeter's developer-focused Claude Code pack: subagents, skills, and commands for writing, reviewing, debugging, testing, and shipping software.",
+  "owner": {
+    "name": "Kodeter",
+    "email": "me@lendra.eu.org"
+  },
+  "plugins": [
+    {
+      "name": "devpack",
+      "source": "./",
+      "description": "A developer-focused pack of Claude Code subagents, skills, and commands for writing, reviewing, debugging, testing, and shipping software."
+    }
+  ]
+}

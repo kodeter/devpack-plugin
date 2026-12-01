@@ -1,0 +1,47 @@
+{
+  "name": "devpack",
+  "version": "0.1.0",
+  "description": "A developer-focused pack of Claude Code subagents, skills, and commands for writing, reviewing, debugging, testing, and shipping software.",
+  "author": {
+    "name": "Kodeter",
+    "email": "me@lendra.eu.org",
+    "url": "https://github.com/kodeter"
+  },
+  "homepage": "https://github.com/kodeter/devpack-plugin",
+  "repository": "https://github.com/kodeter/devpack-plugin",
+  "license": "MIT",
+  "keywords": [
+    "development",
+    "code-review",
+    "debugging",
+    "testing",
+    "api-design",
+    "devops",
+    "security"
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "agents": [
+    "./agents/code-reviewer.md",
+    "./agents/debugger.md",
+    "./agents/implementer.md",
+    "./agents/test-engineer.md",
+    "./agents/api-designer.md",
+    "./agents/devops-engineer.md",
+    "./agents/security-auditor.md",
+    "./agents/docs-engineer.md"
+  ],
+  "skills": [
+    "./skills/code-discipline",
+    "./skills/dependency-safety",
+    "./skills/debugging-workflow",
+    "./skills/test-strategy",
+    "./skills/api-design",
+    "./skills/container-dev"
+  ],
+  "commands": [
+    "./commands/review.md",
+    "./commands/test.md",
+    "./commands/deps.md",
+    "./commands/explain.md"
+  ]
+}
